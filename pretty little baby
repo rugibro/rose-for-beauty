@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>This is for you 🌹</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: radial-gradient(circle at center, #200000, #000000);
+      font-family: Arial, sans-serif;
+    }
+
+    /* ---------- BIG TEXT ---------- */
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 70px;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 20px red, 0 0 40px red;
+      animation: glow 2s ease-in-out infinite alternate;
+      z-index: 10;
+    }
+
+    @keyframes glow {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to   { transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    /* ---------- ROSE ---------- */
+    .rose {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      animation: float 8s linear infinite;
+    }
+
+    .petal {
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      background: radial-gradient(circle, #ff4d4d, #990000);
+      border-radius: 50%;
+    }
+
+    .p1 { transform: rotate(0deg) translateY(-8px); }
+    .p2 { transform: rotate(60deg) translateY(-8px); }
+    .p3 { transform: rotate(120deg) translateY(-8px); }
+    .p4 { transform: rotate(180deg) translateY(-8px); }
+    .p5 { transform: rotate(240deg) translateY(-8px); }
+    .p6 { transform: rotate(300deg) translateY(-8px); }
+
+    .center {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: red;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px red;
+    }
+
+    /* floating animation */
+    @keyframes float {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Big text -->
+  <div class="message">
+    This is for you ❤️
+  </div>
+
+<script>
+/* ---------- CREATE MANY ROSES ---------- */
+
+function createRose() {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = (6 + Math.random()*6) + "s";
+
+  rose.innerHTML = `
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+    <div class="petal p5"></div>
+    <div class="petal p6"></div>
+    <div class="center"></div>
+  `;
+
+  document.body.appendChild(rose);
+
+  setTimeout(() => rose.remove(), 12000);
+}
+
+/* spawn roses continuously */
+setInterval(createRose, 300);
+</script>
+
+</body>
+</html>
